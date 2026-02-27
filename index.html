@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایران کانکت | فروش خدمات مجازی</title>
+  <meta name="description" content="ایران کانکت - فروش خدمات مجازی، ChatGPT Plus و فیلترشکن با طراحی مدرن، ثبت پرداخت و پیگیری سفارش" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070b17;
+      --bg2:#0d1330;
+      --panel:rgba(255,255,255,.08);
+      --panel-2:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.12);
+      --line-2:rgba(255,255,255,.18);
+      --text:#f5f7ff;
+      --muted:#b7bfdc;
+      --primary:#6ee7ff;
+      --primary-2:#8b5cf6;
+      --accent:#22d3ee;
+      --green:#22c55e;
+      --yellow:#f59e0b;
+      --red:#ef4444;
+      --shadow:0 20px 50px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Vazirmatn",system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(34,211,238,.18), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(139,92,246,.18), transparent 24%),
+        radial-gradient(circle at 50% 85%, rgba(110,231,255,.10), transparent 22%),
+        linear-gradient(180deg, #050814 0%, #0a1023 40%, #070b17 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:radial-gradient(circle at center, black 30%, transparent 90%);
+      pointer-events:none;
+      z-index:-1;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font-family:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 32px));margin:auto}
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    .header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(7,11,23,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+    }
+    .header-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:14px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.1rem;
+    }
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      display:grid;place-items:center;
+      box-shadow:0 12px 30px rgba(91,126,255,.35);
+      color:#041120;font-weight:900;
+    }
+    .nav{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+    }
+    .nav-link{
+      color:var(--muted);font-size:.95rem;padding:10px 14px;border-radius:14px;
+      transition:.25s ease;
+    }
+    .nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn{
+      position:relative;overflow:hidden;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 18px;border:none;border-radius:16px;
+      color:#fff;cursor:pointer;font-weight:800;
+      transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+      background:linear-gradient(135deg, #12c2e9 0%, #6366f1 55%, #a855f7 100%);
+      box-shadow:0 16px 40px rgba(93,76,255,.28);
+    }
+    .btn::before{
+      content:"";position:absolute;inset:-40%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      transform:translateX(-140%) rotate(12deg);
+      transition:transform .7s ease;
+    }
+    .btn:hover::before{transform:translateX(140%) rotate(12deg)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(93,76,255,.38)}
+    .btn.secondary{
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .btn.ghost{
+      background:transparent;border:1px solid var(--line);box-shadow:none
+    }
+    .btn.small{padding:10px 14px;border-radius:14px;font-size:.92rem}
+    .btn.full{width:100%}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--muted);font-size:.9rem
+    }
+    .page{display:none;padding:42px 0 80px}
+    .page.active{display:block;animation:fadeUp .45s ease}
+    .hero{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+      padding:26px 0 12px;
+    }
+    .hero-card{
+      padding:30px;border-radius:30px;position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(110,231,255,.12), transparent 28%),
+        radial-gradient(circle at 10% 80%, rgba(139,92,246,.16), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+    }
+    .hero h1{
+      margin:10px 0 14px;
+      font-size:clamp(2rem, 5vw, 4.2rem);
+      line-height:1.16;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+    .gradient-text{
+      background:linear-gradient(90deg, #a5f3fc 0%, #93c5fd 35%, #c4b5fd 65%, #f0abfc 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      background-size:200% 100%;
+      animation:glowShift 8s linear infinite;
+    }
+    .hero p{
+      color:var(--muted);font-size:1.03rem;line-height:2;margin:0 0 20px;
+      max-width:62ch;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .hero-features{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .hero-visual{
+      position:relative;min-height:470px;padding:24px;border-radius:30px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      overflow:hidden;
+    }
+    .hero-visual::before,
+    .hero-visual::after{
+      content:"";position:absolute;border-radius:50%;
+      filter:blur(8px);opacity:.7;pointer-events:none;
+    }
+    .hero-visual::before{width:180px;height:180px;left:-40px;top:-40px;background:rgba(34,211,238,.22)}
+    .hero-visual::after{width:220px;height:220px;right:-50px;bottom:-50px;background:rgba(139,92,246,.22)}
+    .mock-shell{
+      position:relative;z-index:2;
+      height:100%;display:grid;gap:16px;
+      align-content:center;
+    }
+    .floating-card{
+      padding:18px 20px;border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.07));
+      border:1px solid rgba(255,255,255,.15);
+      box-shadow:var(--shadow);
+      animation:floatY 5s ease-in-out infinite;
+    }
+    .floating-card:nth-child(2){animation-delay:.7s}
+    .floating-card:nth-child(3){animation-delay:1.2s}
+    .floating-top{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px
+    }
+    .mini-title{font-weight:800;font-size:1rem}
+    .mini-sub{color:var(--muted);font-size:.9rem}
+    .price-chip{
+      padding:10px 14px;border-radius:999px;background:rgba(34,197,94,.15);color:#9af7b8;
+      border:1px solid rgba(34,197,94,.25);font-weight:800;white-space:nowrap
+    }
+    .mini-row{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:.92rem}
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 10px
+    }
+    .stat{
+      padding:18px 20px;border-radius:22px;text-align:center
+    }
+    .stat strong{display:block;font-size:1.28rem;margin-bottom:6px}
+    .stat span{color:var(--muted);font-size:.92rem}
+    .section{padding:58px 0}
+    .section-header{
+      display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px
+    }
+    .section-title{
+      font-size:clamp(1.5rem, 3vw, 2.4rem);margin:0 0 10px;font-weight:900
+    }
+    .section-sub{margin:0;color:var(--muted);line-height:2;max-width:65ch}
+    .grid{display:grid;gap:18px}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .service-card{
+      padding:24px;border-radius:28px;position:relative;overflow:hidden;
+      transition:transform .25s ease, border-color .25s ease;
+    }
+    .service-card:hover{transform:translateY(-4px);border-color:var(--line-2)}
+    .service-top{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px
+    }
+    .icon-badge{
+      width:56px;height:56px;border-radius:18px;
+      display:grid;place-items:center;font-weight:900;font-size:1rem;
+      background:linear-gradient(135deg, rgba(110,231,255,.16), rgba(139,92,246,.22));
+      border:1px solid var(--line);
+      color:#dff8ff;
+    }
+    .service-card h3{margin:0 0 8px;font-size:1.35rem}
+    .service-card p{margin:0;color:var(--muted);line-height:1.95}
+    .features-list{list-style:none;margin:18px 0 18px;padding:0;display:grid;gap:10px}
+    .features-list li{
+      display:flex;align-items:center;gap:10px;color:#dfe7ff;
+      background:rgba(255,255,255,.04);padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.06)
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));flex:none
+    }
+    .price-block{
+      display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:18px 0
+    }
+    .old-price{
+      color:#8f98bf;text-decoration:line-through;font-weight:700;font-size:1rem
+    }
+    .new-price{
+      font-size:2rem;font-weight:900;color:#fff
+    }
+    .price-note{color:#86f7c1;font-weight:700}
+    .price-table{
+      padding:8px;border-radius:28px;
+      display:grid;gap:10px
+    }
+    .price-row{
+      display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
+      padding:16px 18px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .price-row strong{font-size:1.02rem}
+    .price-row span{color:var(--muted)}
+    .table-price{
+      font-weight:900;font-size:1rem;color:#fff;padding:10px 14px;border-radius:14px;
+      background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.18)
+    }
+    .feature-panels{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px
+    }
+    .panel{
+      padding:20px;border-radius:24px
+    }
+    .panel h4{margin:0 0 8px;font-size:1.05rem}
+    .panel p{margin:0;color:var(--muted);line-height:1.95}
+    .steps{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+    }
+    .step{
+      padding:22px;border-radius:24px;position:relative
+    }
+    .step-num{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#07101f;font-weight:900;margin-bottom:16px
+    }
+    .step h4{margin:0 0 8px}
+    .step p{margin:0;color:var(--muted);line-height:1.9}
+    .cta-card{
+      padding:28px;border-radius:30px;
+      display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:center
+    }
+    .cta-card h3{margin:0 0 8px;font-size:1.6rem}
+    .cta-card p{margin:0;color:var(--muted);line-height:2}
+    .track-wrap{
+      display:grid;grid-template-columns:.9fr 1.1fr;gap:18px
+    }
+    .track-form,.track-result,.checkout-card,.payment-card,.summary-card,.vpn-card,.admin-card,.login-card{
+      padding:22px;border-radius:28px
+    }
+    .card-title{margin:0 0 14px;font-size:1.15rem;font-weight:900}
+    .field{display:grid;gap:8px;margin-bottom:14px}
+    .field label{font-size:.95rem;color:#dfe5ff}
+    .input{
+      width:100%;padding:14px 16px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:#fff;outline:none;transition:border-color .2s ease, background .2s ease;
+    }
+    .input::placeholder{color:#8e98bd}
+    .input:focus{border-color:rgba(110,231,255,.35);background:rgba(255,255,255,.08)}
+    textarea.input{min-height:110px;resize:vertical}
+    .muted{color:var(--muted)}
+    .tiny{font-size:.88rem}
+    .summary-list,.cart-list,.admin-orders{display:grid;gap:12px}
+    .summary-item,.cart-item{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;
+      padding:14px 14px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .summary-item small,.cart-item small{color:var(--muted)}
+    .qty-box{
+      display:flex;align-items:center;gap:8px
+    }
+    .qty-btn{
+      width:32px;height:32px;border-radius:11px;border:none;cursor:pointer;
+      background:rgba(255,255,255,.08);color:#fff;font-weight:900
+    }
+    .summary-total,.cart-total{
+      margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+      display:flex;justify-content:space-between;align-items:center;font-weight:900
+    }
+    .payment-meta{
+      display:grid;gap:12px;margin-top:12px
+    }
+    .card-box{
+      padding:18px;border-radius:22px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(110,231,255,.22), transparent 20%),
+        linear-gradient(135deg, rgba(17,24,39,.65), rgba(29,78,216,.15));
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .card-box .number{
+      direction:ltr;text-align:left;letter-spacing:2px;font-size:1.25rem;font-weight:900;margin:18px 0 10px
+    }
+    .card-box .name{
+      color:#d9e4ff;font-weight:700
+    }
+    .helper-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+    .helper-list li{
+      padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);color:var(--muted)
+    }
+    .file-preview{
+      margin-top:12px;padding:12px;border-radius:18px;min-height:66px;
+      background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.15);
+      display:grid;place-items:center;color:var(--muted)
+    }
+    .file-preview img{border-radius:16px;max-height:190px;width:auto}
+    .notice{
+      padding:14px 16px;border-radius:18px;
+      background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.18);color:#baf7cc
+    }
+    .vpn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .vpn-card{
+      position:relative;overflow:hidden;transition:transform .25s ease
+    }
+    .vpn-card:hover{transform:translateY(-4px)}
+    .vpn-gb{
+      font-size:2rem;font-weight:900;margin:10px 0
+    }
+    .vpn-card .table-price{display:inline-flex}
+    .back-link{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);
+      border:1px solid var(--line);margin-bottom:18px
+    }
+    .cart-drawer{
+      position:fixed;top:0;left:0;height:100%;width:min(420px, 100%);
+      z-index:120;transform:translateX(-110%);transition:transform .35s ease;
+      background:linear-gradient(180deg, rgba(8,12,23,.95), rgba(10,16,35,.95));
+      border-right:1px solid rgba(255,255,255,.10);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      display:flex;flex-direction:column;
+    }
+    .cart-drawer.open{transform:translateX(0)}
+    .drawer-head,.drawer-foot{
+      padding:18px;border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .drawer-foot{border-bottom:none;border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+    .drawer-body{padding:18px;overflow:auto}
+    .drawer-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .icon-btn{
+      width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+      background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:1rem
+    }
+    .cart-count{
+      min-width:22px;height:22px;border-radius:999px;background:#22d3ee;color:#05121f;
+      display:grid;place-items:center;font-size:.78rem;font-weight:900;padding:0 6px
+    }
+    .overlay{
+      position:fixed;inset:0;background:rgba(2,6,18,.62);backdrop-filter:blur(4px);
+      -webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.25s ease;z-index:110
+    }
+    .overlay.show{opacity:1;visibility:visible}
+    .admin-panel{
+      position:fixed;inset:18px;z-index:140;
+      background:linear-gradient(180deg, rgba(8,12,23,.97), rgba(10,16,35,.97));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:30px;
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+      display:none;overflow:hidden
+    }
+    .admin-panel.show{display:block;animation:fadeUp .25s ease}
+    .admin-head{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .admin-body{height:calc(100% - 82px);overflow:auto;padding:20px}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+    .admin-stat{padding:18px;border-radius:22px}
+    .admin-stat strong{display:block;font-size:1.45rem}
+    .admin-stat span{color:var(--muted);font-size:.92rem}
+    .admin-toolbar{
+      display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px
+    }
+    .admin-toolbar .input{max-width:260px}
+    .admin-order{
+      padding:18px;border-radius:24px
+    }
+    .admin-order-head{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px
+    }
+    .admin-order-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px
+    }
+    .admin-proof{
+      border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);min-height:160px;display:grid;place-items:center;color:var(--muted)
+    }
+    .admin-proof img{width:100%;max-height:280px;object-fit:cover}
+    .admin-actions-row{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:14px
+    }
+    .status-badge{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      font-size:.88rem;font-weight:800;border:1px solid transparent
+    }
+    .status-pending{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.18);color:#fcd78b}
+    .status-approved{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.18);color:#b6d7ff}
+    .status-done{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.18);color:#aef3bf}
+    .status-rejected{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.18);color:#f7b2b2}
+    .track-status{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px
+    }
+    .progress{
+      width:100%;height:12px;border-radius:999px;background:rgba(255,255,255,.06);
+      overflow:hidden;border:1px solid rgba(255,255,255,.08)
+    }
+    .progress > span{
+      display:block;height:100%;width:0;
+      background:linear-gradient(90deg, var(--primary), var(--primary-2));
+      border-radius:inherit
+    }
+    .footer{
+      padding:22px 0 34px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)
+    }
+    .footer-inner{
+      display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center
+    }
+    .floating-support{
+      position:fixed;right:18px;bottom:18px;z-index:60
+    }
+    .toast{
+      position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);
+      opacity:0;pointer-events:none;z-index:200;
+      padding:14px 18px;border-radius:16px;background:rgba(10,16,35,.95);
+      border:1px solid rgba(255,255,255,.12);color:#fff;box-shadow:var(--shadow);
+      transition:.25s ease;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .empty{
+      text-align:center;padding:30px 18px;color:var(--muted);border:1px dashed rgba(255,255,255,.12);
+      border-radius:22px;background:rgba(255,255,255,.03)
+    }
+    .hidden{display:none !important}
+    @keyframes floatY{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    @keyframes glowShift{
+      0%{background-position:0% 50%}
+      100%{background-position:200% 50%}
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(12px)}
+      to{opacity:1;transform:none}
+    }
+    @media (max-width: 1024px){
+      .hero,.track-wrap,.cta-card,.services-grid,.feature-panels,.steps,.vpn-grid,.admin-grid,.admin-order-grid{
+        grid-template-columns:1fr 1fr;
+      }
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .hero-visual{min-height:auto}
+    }
+    @media (max-width: 768px){
+      .header-inner{align-items:flex-start;flex-direction:column}
+      .nav,.actions{width:100%}
+      .hero,.track-wrap,.cta-card,.services-grid,.feature-panels,.steps,.vpn-grid,.admin-grid,.admin-order-grid{
+        grid-template-columns:1fr;
+      }
+      .stats{grid-template-columns:1fr 1fr}
+      .price-row{grid-template-columns:1fr auto}
+      .price-row span{grid-column:1/-1}
+      .admin-panel{inset:10px;border-radius:24px}
+      .hero-card,.hero-visual,.service-card,.panel,.step,.track-form,.track-result,.checkout-card,.payment-card,.summary-card,.vpn-card,.admin-card,.login-card{padding:18px}
+      .container{width:min(100% - 20px, 1180px)}
+    }
+    @media (max-width: 520px){
+      .stats{grid-template-columns:1fr}
+      .new-price{font-size:1.65rem}
+      .hero h1{font-size:2rem}
+      .card-box .number{font-size:1rem;letter-spacing:1px}
+    }
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:999px}
+    ::-webkit-scrollbar-track{background:transparent}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">IC</div>
+        <div>
+          <div>ایران کانکت</div>
+          <div class="tiny muted">فروش خدمات مجازی با طراحی مدرن</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="#" onclick="goHomeSection('services')">خدمات</a>
+        <a class="nav-link" href="#" onclick="goHomeSection('pricing')">قیمت‌ها</a>
+        <a class="nav-link" href="#" onclick="goHomeSection('tracking')">پیگیری سفارش</a>
+        <a class="nav-link" href="https://t.me/irconnectt" target="_blank">پشتیبانی</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn secondary small" onclick="showPage('vpn')">پلن‌های VPN</button>
+        <button class="btn secondary small" onclick="openAdminPanel()">پنل مدیریت</button>
+        <button class="btn small" onclick="toggleCart(true)">
+          سبد خرید
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-card glass">
+            <span class="badge">⚡ تحویل سریع • پشتیبانی تلگرام • ثبت پرداخت</span>
+            <h1>
+              خرید <span class="gradient-text">چت‌جی‌پی‌تی پلاس</span> و
+              <span class="gradient-text">فیلترشکن</span> با ظاهر حرفه‌ای و تجربه روان
+            </h1>
+            <p>
+              ایران کانکت یک فروشگاه ساده، مرتب و جذاب برای خدمات مجازی است. سفارش خودت را ثبت کن، پرداخت را انجام بده، عکس فیش را آپلود کن و بعد از بررسی، اطلاعات سرویس را دریافت کن.
+            </p>
+            <div class="hero-actions">
+              <button class="btn" onclick="goHomeSection('services')">شروع خرید</button>
+              <a class="btn secondary" href="https://t.me/irconnectt" target="_blank">تلگرام پشتیبانی @irconnectt</a>
+            </div>
+            <div class="hero-features">
+              <span class="badge">نسخه ۵.۲</span>
+              <span class="badge">آپدیت و اطلاعات کاربردی</span>
+              <span class="badge">ثبت سفارش و پیگیری</span>
+            </div>
+          </div>
+
+          <div class="hero-visual glass">
+            <div class="mock-shell">
+              <div class="floating-card">
+                <div class="floating-top">
+                  <div>
+                    <div class="mini-title">ChatGPT Plus</div>
+                    <div class="mini-sub">نسخه ۵.۲ • آپدیت و اطلاعات کاربردی</div>
+                  </div>
+                  <div class="price-chip">۲۵۰ تومن</div>
+                </div>
+                <div class="mini-row">
+                  <span>فعال‌سازی سریع</span>
+                  <span>ارسال با ایمیل + بررسی پرداخت</span>
+                </div>
+              </div>
+
+              <div class="floating-card">
+                <div class="floating-top">
+                  <div>
+                    <div class="mini-title">فیلترشکن حجمی</div>
+                    <div class="mini-sub">پلن‌های ۲۰ تا ۷۰ گیگ</div>
+                  </div>
+                  <div class="price-chip">از ۷۹,۰۰۰</div>
+                </div>
+                <div class="mini-row">
+                  <span>پایدار و متنوع</span>
+                  <span>تحویل بعد از تأیید</span>
+                </div>
+              </div>
+
+              <div class="floating-card">
+                <div class="floating-top">
+                  <div>
+                    <div class="mini-title">سیستم ثبت پرداخت</div>
+                    <div class="mini-sub">آپلود رسید + پیگیری با کد سفارش</div>
+                  </div>
+                  <div class="price-chip">مدیریت سفارش</div>
+                </div>
+                <div class="mini-row">
+                  <span>پنل بررسی برای فروشنده</span>
+                  <span>مرتب، تمیز، حرفه‌ای</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat glass">
+            <strong>تحویل سریع</strong>
+            <span>بعد از بررسی پرداخت</span>
+          </div>
+          <div class="stat glass">
+            <strong>پشتیبانی تلگرام</strong>
+            <span>@irconnectt</span>
+          </div>
+          <div class="stat glass">
+            <strong>طراحی مدرن</strong>
+            <span>مینیمال، جذاب، حرفه‌ای</span>
+          </div>
+          <div class="stat glass">
+            <strong>پیگیری سفارش</strong>
+            <span>با کد اختصاصی سفارش</span>
+          </div>
+        </div>
+
+        <div class="section" id="services">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">خدمات اصلی ایران کانکت</h2>
+              <p class="section-sub">فقط روی سرویس‌های پرفروش و کاربردی تمرکز شده تا سایت مرتب، ساده و در عین حال جذاب بماند.</p>
+            </div>
+          </div>
+
+          <div class="grid services-grid">
+            <div class="service-card glass">
+              <div class="service-top">
+                <div class="icon-badge">AI</div>
+                <span class="badge">پرفروش</span>
+              </div>
+              <h3>ChatGPT Plus</h3>
+              <p>اکانت چت‌جی‌پی‌تی پلاس با تمرکز روی نسخه ۵.۲، آپدیت‌ها و اطلاعات کاربردی. مناسب کار حرفه‌ای، تولید محتوا و استفاده روزمره.</p>
+
+              <ul class="features-list">
+                <li><span class="dot"></span>نسخه ۵.۲</li>
+                <li><span class="dot"></span>آپدیت و اطلاعات کاربردی</li>
+                <li><span class="dot"></span>ارسال با ثبت ایمیل و رسید پرداخت</li>
+              </ul>
+
+              <div class="price-block">
+                <span class="old-price">۲,۰۰۰,۰۰۰ تومان</span>
+                <span class="new-price">۲۵۰ تومن</span>
+                <span class="price-note">قیمت ویژه</span>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn" onclick="buyChatGPT()">افزودن به سبد</button>
+                <button class="btn secondary" onclick="showPage('checkout')">پرداخت سریع</button>
+              </div>
+            </div>
+
+            <div class="service-card glass">
+              <div class="service-top">
+                <div class="icon-badge">VPN</div>
+                <span class="badge">پلن متنوع</span>
+              </div>
+              <h3>فیلترشکن حجمی</h3>
+              <p>فیلترشکن با پلن‌های متنوع و قیمت‌های اقتصادی. انتخاب کن، به سبد اضافه کن، پرداخت را ثبت کن و بعد از تأیید، سرور را تحویل بگیر.</p>
+
+              <ul class="features-list">
+                <li><span class="dot"></span>پلن‌های ۲۰، ۳۰، ۵۰ و ۷۰ گیگ</li>
+                <li><span class="dot"></span>ثبت پرداخت با عکس فیش</li>
+                <li><span class="dot"></span>ارسال مشخصات سرور بعد از تأیید</li>
+              </ul>
+
+              <div class="price-block">
+                <span class="new-price">از ۷۹,۰۰۰</span>
+                <span class="price-note">شروع قیمت</span>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn" onclick="showPage('vpn')">خرید فیلترشکن</button>
+                <a class="btn secondary" href="#pricing" onclick="goHomeSection('pricing')">دیدن قیمت‌ها</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="pricing">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">لیست قیمت</h2>
+              <p class="section-sub">قیمت‌ها نمونه هستند و هر زمان خواستی می‌تونی تغییرشان بدهی.</p>
+            </div>
+          </div>
+
+          <div class="price-table glass">
+            <div class="price-row">
+              <strong>ChatGPT Plus</strong>
+              <span>نسخه ۵.۲ + آپدیت و اطلاعات کاربردی</span>
+              <div class="table-price">۲۵۰,۰۰۰ تومان</div>
+            </div>
+            <div class="price-row">
+              <strong>فیلترشکن ۲۰ گیگ</strong>
+              <span>پلن اقتصادی</span>
+              <div class="table-price">۷۹,۰۰۰ تومان</div>
+            </div>
+            <div class="price-row">
+              <strong>فیلترشکن ۳۰ گیگ</strong>
+              <span>مصرف متعادل</span>
+              <div class="table-price">۹۹,۰۰۰ تومان</div>
+            </div>
+            <div class="price-row">
+              <strong>فیلترشکن ۵۰ گیگ</strong>
+              <span>مناسب استفاده بیشتر</span>
+              <div class="table-price">۱۳۹,۰۰۰ تومان</div>
+            </div>
+            <div class="price-row">
+              <strong>فیلترشکن ۷۰ گیگ</strong>
+              <span>پلن حجیم</span>
+              <div class="table-price">۱۹۹,۰۰۰ تومان</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">مزیت‌های سایت</h2>
+              <p class="section-sub">هم ظاهر مدرن در نظر گرفته شده، هم عملکرد سایت برای ثبت سفارش، پرداخت و مدیریت فروش.</p>
+            </div>
+          </div>
+
+          <div class="feature-panels">
+            <div class="panel glass">
+              <h4>فرآیند خرید تمیز و ساده</h4>
+              <p>انتخاب سرویس، افزودن به سبد، پرداخت کارت به کارت، آپلود رسید و ثبت اطلاعات در چند مرحله‌ی کوتاه و واضح.</p>
+            </div>
+            <div class="panel glass">
+              <h4>بخش پیگیری سفارش</h4>
+              <p>هر خرید یک کد سفارش می‌گیرد تا وضعیت سفارش، تأیید و متن تحویل سرویس از سمت فروشنده قابل پیگیری باشد.</p>
+            </div>
+            <div class="panel glass">
+              <h4>پنل مدیریت فروشنده</h4>
+              <p>مشاهده عکس پرداخت، نام خریدار، آیدی تلگرام، ایمیل، تغییر وضعیت سفارش و وارد کردن متن تحویل برای مشتری.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">نحوه کار سیستم</h2>
+              <p class="section-sub">همه چیز مرتب طراحی شده تا کاربر گیج نشود و شما هم مدیریت راحت‌تری روی سفارش‌ها داشته باشید.</p>
+            </div>
+          </div>
+
+          <div class="steps">
+            <div class="step glass">
+              <div class="step-num">۱</div>
+              <h4>انتخاب سرویس</h4>
+              <p>کاربر ChatGPT Plus یا یکی از پلن‌های فیلترشکن را انتخاب می‌کند و وارد سبد می‌شود.</p>
+            </div>
+            <div class="step glass">
+              <div class="step-num">۲</div>
+              <h4>پرداخت کارت‌به‌کارت</h4>
+              <p>در صفحه پرداخت شماره کارت و نام صاحب کارت نمایش داده می‌شود تا واریز انجام شود.</p>
+            </div>
+            <div class="step glass">
+              <div class="step-num">۳</div>
+              <h4>ارسال رسید و اطلاعات</h4>
+              <p>کاربر عکس فیش پرداخت را آپلود می‌کند و آیدی تلگرام و در صورت نیاز ایمیل را ثبت می‌کند.</p>
+            </div>
+            <div class="step glass">
+              <div class="step-num">۴</div>
+              <h4>تأیید و تحویل</h4>
+              <p>شما در پنل مدیریت سفارش را می‌بینید، بررسی می‌کنید و بعد از تأیید، سرور یا اطلاعات اکانت را ثبت می‌کنی.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="cta-card glass">
+            <div>
+              <h3>آماده ثبت سفارشی؟</h3>
+              <p>اگر می‌خواهی سریع‌تر شروع کنی، سرویس مورد نظرت را انتخاب کن یا مستقیم با پشتیبانی تلگرام در تماس باش.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start">
+              <button class="btn" onclick="buyChatGPT()">خرید ChatGPT Plus</button>
+              <button class="btn secondary" onclick="showPage('vpn')">خرید فیلترشکن</button>
+              <a class="btn ghost" href="https://t.me/irconnectt" target="_blank">ارتباط در تلگرام</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="tracking">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">پیگیری سفارش</h2>
+              <p class="section-sub">بعد از ثبت سفارش، کد سفارش را اینجا وارد کن تا وضعیت سفارش و پاسخ فروشنده را ببینی.</p>
+            </div>
+          </div>
+
+          <div class="track-wrap">
+            <div class="track-form glass">
+              <h3 class="card-title">جستجوی سفارش</h3>
+              <div class="field">
+                <label for="trackCode">کد سفارش</label>
+                <input id="trackCode" class="input" placeholder="مثلاً IRCAB12CD" />
+              </div>
+              <button class="btn full" onclick="trackOrder()">بررسی وضعیت سفارش</button>
+              <p class="muted tiny" style="margin-top:12px">اگر نیاز به پشتیبانی داشتی: <a href="https://t.me/irconnectt" target="_blank">@irconnectt</a></p>
+            </div>
+
+            <div class="track-result glass" id="trackResult">
+              <div class="empty">
+                هنوز سفارشی جستجو نشده. کد سفارش را وارد کن تا وضعیت نمایش داده شود.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-vpn">
+      <div class="container">
+        <button class="back-link" onclick="showPage('home')">← بازگشت به صفحه اصلی</button>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">خرید فیلترشکن</h2>
+            <p class="section-sub">پلن مورد نظر را انتخاب کن و به سبد خرید اضافه کن.</p>
+          </div>
+        </div>
+
+        <div class="vpn-grid">
+          <div class="vpn-card glass">
+            <span class="badge">اقتصادی</span>
+            <div class="vpn-gb">۲۰ گیگ</div>
+            <p class="muted">مناسب استفاده روزانه و سبک</p>
+            <div style="margin:16px 0 18px"><span class="table-price">۷۹,۰۰۰ تومان</span></div>
+            <button class="btn full" onclick="addVpnPlan('vpn-20')">افزودن به سبد</button>
+          </div>
+
+          <div class="vpn-card glass">
+            <span class="badge">پرفروش</span>
+            <div class="vpn-gb">۳۰ گیگ</div>
+            <p class="muted">پلن متعادل برای مصرف بیشتر</p>
+            <div style="margin:16px 0 18px"><span class="table-price">۹۹,۰۰۰ تومان</span></div>
+            <button class="btn full" onclick="addVpnPlan('vpn-30')">افزودن به سبد</button>
+          </div>
+
+          <div class="vpn-card glass">
+            <span class="badge">ویژه</span>
+            <div class="vpn-gb">۵۰ گیگ</div>
+            <p class="muted">مناسب مصرف نیمه‌سنگین</p>
+            <div style="margin:16px 0 18px"><span class="table-price">۱۳۹,۰۰۰ تومان</span></div>
+            <button class="btn full" onclick="addVpnPlan('vpn-50')">افزودن به سبد</button>
+          </div>
+
+          <div class="vpn-card glass">
+            <span class="badge">حجیم</span>
+            <div class="vpn-gb">۷۰ گیگ</div>
+            <p class="muted">برای استفاده طولانی‌تر و بیشتر</p>
+            <div style="margin:16px 0 18px"><span class="table-price">۱۹۹,۰۰۰ تومان</span></div>
+            <button class="btn full" onclick="addVpnPlan('vpn-70')">افزودن به سبد</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-checkout">
+      <div class="container">
+        <button class="back-link" onclick="showPage('home')">← بازگشت</button>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">پرداخت و ثبت سفارش</h2>
+            <p class="section-sub">بعد از انتخاب سرویس، مبلغ را واریز کن و اطلاعات خرید را همراه با عکس رسید ثبت کن.</p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px" id="checkoutGrid">
+          <div class="summary-card glass">
+            <h3 class="card-title">خلاصه سفارش</h3>
+            <div id="checkoutSummary"></div>
+          </div>
+
+          <div class="payment-card glass">
+            <h3 class="card-title">اطلاعات پرداخت</h3>
+            <div class="card-box">
+              <div class="tiny muted">شماره کارت</div>
+              <div class="number" id="cardNumberText">6037991540237207</div>
+              <div class="name">بنام آرتین اعتمادی مقدم</div>
+            </div>
+            <div class="payment-meta">
+              <button class="btn secondary full" onclick="copyCardNumber()">کپی شماره کارت</button>
+            </div>
+
+            <ul class="helper-list">
+              <li>بعد از واریز، اسکرین‌شات یا عکس واضح از رسید پرداخت را آپلود کن.</li>
+              <li>برای خرید ChatGPT Plus ثبت ایمیل الزامی است.</li>
+              <li>پس از بررسی، وضعیت سفارش و متن تحویل از طریق سایت قابل پیگیری است.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section" style="padding-top:18px">
+          <div class="checkout-card glass">
+            <h3 class="card-title">فرم ثبت اطلاعات پرداخت</h3>
+            <form id="checkoutForm">
+              <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+                <div class="field">
+                  <label for="customerName">نام و نام خانوادگی</label>
+                  <input id="customerName" class="input" placeholder="مثلاً آرش محمدی" required />
+                </div>
+                <div class="field">
+                  <label for="customerTelegram">آیدی تلگرام</label>
+                  <input id="customerTelegram" class="input" placeholder="@username" required />
+                </div>
+                <div class="field hidden" id="emailFieldWrap">
+                  <label for="customerEmail">ایمیل برای ChatGPT Plus</label>
+                  <input id="customerEmail" class="input" type="email" placeholder="example@gmail.com" />
+                </div>
+                <div class="field">
+                  <label for="customerNote">توضیحات / درخواست</label>
+                  <input id="customerNote" class="input" placeholder="در صورت نیاز توضیح کوتاه بنویس" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="receiptFile">آپلود عکس رسید پرداخت</label>
+                <input id="receiptFile" class="input" type="file" accept="image/*" required />
+                <div class="file-preview" id="receiptPreview">هنوز تصویری انتخاب نشده</div>
+              </div>
+
+              <div class="notice" id="checkoutHint">
+                اگر سفارش شما شامل ChatGPT Plus باشد، وارد کردن ایمیل اجباری است.
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+                <button type="submit" class="btn">ثبت سفارش و رسید پرداخت</button>
+                <button type="button" class="btn secondary" onclick="toggleCart(true)">مشاهده سبد</button>
+              </div>
+            </form>
+
+            <div id="orderSuccessBox" class="hidden" style="margin-top:18px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© ایران کانکت — طراحی مدرن برای فروش خدمات مجازی</div>
+      <div>پشتیبانی تلگرام: <a href="https://t.me/irconnectt" target="_blank">@irconnectt</a></div>
+    </div>
+  </footer>
+
+  <div class="floating-support">
+    <a class="btn" href="https://t.me/irconnectt" target="_blank">پشتیبانی تلگرام</a>
+  </div>
+
+  <div class="overlay" id="siteOverlay" onclick="closeAllPanels()"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <div class="drawer-title">
+        <div>
+          <strong>سبد خرید</strong>
+          <div class="tiny muted">محصولات انتخاب شده</div>
+        </div>
+        <button class="icon-btn" onclick="toggleCart(false)">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="cart-list" id="cartList"></div>
+    </div>
+    <div class="drawer-foot">
+      <div class="cart-total">
+        <span>مجموع</span>
+        <strong id="cartTotal">۰ تومان</strong>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn full" onclick="proceedCheckout()">ادامه و پرداخت</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-head">
+      <div>
+        <strong>پنل مدیریت ایران کانکت</strong>
+        <div class="tiny muted">بررسی سفارش‌ها، رسیدها و تحویل سرویس</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn secondary small hidden" id="logoutBtn" onclick="logoutAdmin()">خروج</button>
+        <button class="icon-btn" onclick="closeAdminPanel()">✕</button>
+      </div>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = {
+      "chatgpt-plus": {
+        id: "chatgpt-plus",
+        name: "ChatGPT Plus",
+        price: 250000,
+        label: "۲۵۰,۰۰۰ تومان",
+        type: "chatgpt",
+        details: "نسخه ۵.۲"
+      },
+      "vpn-20": {
+        id: "vpn-20",
+        name: "فیلترشکن ۲۰ گیگ",
+        price: 79000,
+        label: "۷۹,۰۰۰ تومان",
+        type: "vpn",
+        details: "پلن ۲۰ گیگ"
+      },
+      "vpn-30": {
+        id: "vpn-30",
+        name: "فیلترشکن ۳۰ گیگ",
+        price: 99000,
+        label: "۹۹,۰۰۰ تومان",
+        type: "vpn",
+        details: "پلن ۳۰ گیگ"
+      },
+      "vpn-50": {
+        id: "vpn-50",
+        name: "فیلترشکن ۵۰ گیگ",
+        price: 139000,
+        label: "۱۳۹,۰۰۰ تومان",
+        type: "vpn",
+        details: "پلن ۵۰ گیگ"
+      },
+      "vpn-70": {
+        id: "vpn-70",
+        name: "فیلترشکن ۷۰ گیگ",
+        price: 199000,
+        label: "۱۹۹,۰۰۰ تومان",
+        type: "vpn",
+        details: "پلن ۷۰ گیگ"
+      }
+    };
+
+    const STORE = {
+      cart: "irconnect_cart",
+      orders: "irconnect_orders",
+      pass: "irconnect_admin_pass"
+    };
+
+    const STATUS = {
+      pending: { label: "در انتظار بررسی", className: "status-pending", progress: 25 },
+      approved: { label: "تأیید شد", className: "status-approved", progress: 65 },
+      done: { label: "تکمیل شد", className: "status-done", progress: 100 },
+      rejected: { label: "رد شد", className: "status-rejected", progress: 100 }
+    };
+
+    let cart = load(STORE.cart, []);
+    let orders = load(STORE.orders, []);
+    let receiptData = "";
+
+    function load(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      }catch(e){ return fallback; }
+    }
+    function save(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function escapeHtml(str=""){
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[s]);
+    }
+    function formatPrice(value){
+      return new Intl.NumberFormat("fa-IR").format(value) + " تومان";
+    }
+    function formatDate(date){
+      return new Intl.DateTimeFormat("fa-IR", {
+        year:"numeric", month:"long", day:"numeric", hour:"2-digit", minute:"2-digit"
+      }).format(new Date(date));
+    }
+    function toast(message){
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+    function closeAllPanels(){
+      toggleCart(false);
+      closeAdminPanel();
+    }
+
+    function showPage(page){
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("page-" + page);
+      if(target){
+        target.classList.add("active");
+        window.scrollTo({top:0, behavior:"smooth"});
+      }
+      if(page === "checkout") renderCheckout();
+      if(page === "vpn") location.hash = "vpn";
+      else if(page === "checkout") location.hash = "checkout";
+      else history.replaceState(null, "", " ");
+    }
+
+    function goHomeSection(id){
+      showPage("home");
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 120);
+    }
+
+    function buyChatGPT(){
+      addToCart("chatgpt-plus");
+    }
+
+    function addVpnPlan(id){
+      addToCart(id);
+      toast("پلن به سبد خرید اضافه شد");
+    }
+
+    function addToCart(productId){
+      const product = PRODUCTS[productId];
+      if(!product) return;
+      const found = cart.find(item => item.id === productId);
+      if(found) found.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      save(STORE.cart, cart);
+      renderCart();
+      updateCartCount();
+      renderCheckout();
+      toggleCart(true);
+      toast("به سبد خرید اضافه شد");
+    }
+
+    function updateQty(id, delta){
+      const item = cart.find(x => x.id === id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0){
+        cart = cart.filter(x => x.id !== id);
+      }
+      save(STORE.cart, cart);
+      renderCart();
+      updateCartCount();
+      renderCheckout();
+    }
+
+    function removeItem(id){
+      cart = cart.filter(x => x.id !== id);
+      save(STORE.cart, cart);
+      renderCart();
+      updateCartCount();
+      renderCheckout();
+      toast("محصول از سبد حذف شد");
+    }
+
+    function cartTotal(){
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartCount(){
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalCount;
+    }
+
+    function renderCart(){
+      const list = document.getElementById("cartList");
+      const total = document.getElementById("cartTotal");
+
+      if(!cart.length){
+        list.innerHTML = `<div class="empty">سبد خرید شما خالی است.</div>`;
+        total.textContent = "۰ تومان";
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            <small>${escapeHtml(item.details || "")}</small>
+          </div>
+          <div style="display:grid;gap:8px;justify-items:end">
+            <strong>${formatPrice(item.price * item.qty)}</strong>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+              <span>${new Intl.NumberFormat("fa-IR").format(item.qty)}</span>
+              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+              <button class="qty-btn" onclick="removeItem('${item.id}')" title="حذف">✕</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      total.textContent = formatPrice(cartTotal());
+    }
+
+    function toggleCart(show){
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("siteOverlay");
+      drawer.classList.toggle("open", show);
+      overlay.classList.toggle("show", show || document.getElementById("adminPanel").classList.contains("show"));
+    }
+
+    function proceedCheckout(){
+      if(!cart.length){
+        toast("سبد خرید خالی است");
+        return;
+      }
+      toggleCart(false);
+      showPage("checkout");
+    }
+
+    function renderCheckout(){
+      const summary = document.getElementById("checkoutSummary");
+      const hint = document.getElementById("checkoutHint");
+      const emailWrap = document.getElementById("emailFieldWrap");
+      const emailInput = document.getElementById("customerEmail");
+
+      if(!cart.length){
+        summary.innerHTML = `
+          <div class="empty">
+            هنوز محصولی انتخاب نشده.
+            <div style="margin-top:14px">
+              <button class="btn secondary" onclick="showPage('home')">برگشت به فروشگاه</button>
+            </div>
+          </div>
+        `;
+        emailWrap.classList.add("hidden");
+        emailInput.required = false;
+        hint.textContent = "برای ادامه، ابتدا یک سرویس به سبد خرید اضافه کن.";
+        return;
+      }
+
+      summary.innerHTML = `
+        <div class="summary-list">
+          ${cart.map(item => `
+            <div class="summary-item">
+              <div>
+                <strong>${escapeHtml(item.name)}</strong>
+                <small>${escapeHtml(item.details || "")} × ${new Intl.NumberFormat("fa-IR").format(item.qty)}</small>
+              </div>
+              <strong>${formatPrice(item.price * item.qty)}</strong>
+            </div>
+          `).join("")}
+        </div>
+        <div class="summary-total">
+          <span>مجموع قابل پرداخت</span>
+          <strong>${formatPrice(cartTotal())}</strong>
+        </div>
+      `;
+
+      const needsEmail = cart.some(item => item.type === "chatgpt");
+      emailWrap.classList.toggle("hidden", !needsEmail);
+      emailInput.required = needsEmail;
+      hint.textContent = needsEmail
+        ? "چون ChatGPT Plus در سبد شما هست، ثبت ایمیل برای تکمیل سفارش الزامی است."
+        : "برای فیلترشکن، ثبت آیدی تلگرام و عکس رسید کافی است.";
+    }
+
+    function copyText(text, message){
+      navigator.clipboard.writeText(text).then(() => toast(message || "کپی شد"));
+    }
+
+    function copyCardNumber(){
+      copyText("6037991540237207", "شماره کارت کپی شد");
+    }
+
+    async function compressImage(file, maxSize = 1100, quality = 0.72){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(maxSize / img.width, maxSize / img.height, 1);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("receiptFile").addEventListener("change", async function(e){
+      const preview = document.getElementById("receiptPreview");
+      const file = e.target.files[0];
+      receiptData = "";
+      if(!file){
+        preview.textContent = "هنوز تصویری انتخاب نشده";
+        return;
+      }
+      preview.textContent = "در حال آماده‌سازی تصویر...";
+      try{
+        receiptData = await compressImage(file);
+        preview.innerHTML = `<img src="${receiptData}" alt="رسید پرداخت">`;
+      }catch(err){
+        preview.textContent = "خطا در بارگذاری تصویر";
+        toast("مشکلی در آماده‌سازی تصویر پیش آمد");
+      }
+    });
+
+    function generateOrderId(){
+      return "IRC" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      if(!cart.length){
+        toast("سبد خرید خالی است");
+        return;
+      }
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerTelegram = document.getElementById("customerTelegram").value.trim();
+      const customerEmail = document.getElementById("customerEmail").value.trim();
+      const customerNote = document.getElementById("customerNote").value.trim();
+      const needsEmail = cart.some(item => item.type === "chatgpt");
+
+      if(!customerName || !customerTelegram){
+        toast("اطلاعات لازم را کامل وارد کنید");
+        return;
+      }
+      if(needsEmail && !customerEmail){
+        toast("برای ChatGPT Plus وارد کردن ایمیل الزامی است");
+        return;
+      }
+      if(!receiptData){
+        toast("لطفاً عکس رسید پرداخت را آپلود کنید");
+        return;
+      }
+
+      const order = {
+        id: generateOrderId(),
+        createdAt: new Date().toISOString(),
+        customerName,
+        customerTelegram,
+        customerEmail,
+        customerNote,
+        items: cart,
+        total: cartTotal(),
+        receipt: receiptData,
+        status: "pending",
+        adminNote: "",
+        deliveryText: ""
+      };
+
+      orders.unshift(order);
+      save(STORE.orders, orders);
+
+      cart = [];
+      save(STORE.cart, cart);
+      renderCart();
+      updateCartCount();
+      renderCheckout();
+      this.reset();
+      receiptData = "";
+      document.getElementById("receiptPreview").textContent = "هنوز تصویری انتخاب نشده";
+
+      const successBox = document.getElementById("orderSuccessBox");
+      successBox.classList.remove("hidden");
+      successBox.innerHTML = `
+        <div class="notice">
+          <strong>سفارش شما با موفقیت ثبت شد.</strong>
+          <div style="margin-top:10px">کد سفارش: <strong>${order.id}</strong></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn secondary small" onclick="copyText('${order.id}', 'کد سفارش کپی شد')">کپی کد سفارش</button>
+            <button class="btn small" onclick="fillTrackAndGo('${order.id}')">پیگیری سفارش</button>
+          </div>
+        </div>
+      `;
+      toast("سفارش ثبت شد");
+      renderAdmin();
+    });
+
+    function fillTrackAndGo(code){
+      showPage("home");
+      setTimeout(() => {
+        document.getElementById("trackCode").value = code;
+        goHomeSection("tracking");
+        setTimeout(trackOrder, 150);
+      }, 150);
+    }
+
+    function getStatusMeta(status){
+      return STATUS[status] || STATUS.pending;
+    }
+
+    function trackOrder(){
+      const code = document.getElementById("trackCode").value.trim().toUpperCase();
+      const result = document.getElementById("trackResult");
+      if(!code){
+        toast("کد سفارش را وارد کنید");
+        return;
+      }
+
+      const order = orders.find(item => String(item.id).toUpperCase() === code);
+      if(!order){
+        result.innerHTML = `<div class="empty">سفارشی با این کد پیدا نشد.</div>`;
+        return;
+      }
+
+      const meta = getStatusMeta(order.status);
+      result.innerHTML = `
+        <div class="track-status">
+          <div>
+            <h3 class="card-title" style="margin-bottom:6px">سفارش ${escapeHtml(order.id)}</h3>
+            <div class="tiny muted">${formatDate(order.createdAt)}</div>
+          </div>
+          <span class="status-badge ${meta.className}">${meta.label}</span>
+        </div>
+
+        <div class="progress"><span style="width:${meta.progress}%"></span></div>
+
+        <div class="summary-list" style="margin-top:16px">
+          ${order.items.map(item => `
+            <div class="summary-item">
+              <div>
+                <strong>${escapeHtml(item.name)}</strong>
+                <small>${escapeHtml(item.details || "")} × ${new Intl.NumberFormat("fa-IR").format(item.qty)}</small>
+              </div>
+              <strong>${formatPrice(item.price * item.qty)}</strong>
+            </div>
+          `).join("")}
+        </div>
+
+        <div style="margin-top:16px;display:grid;gap:12px">
+          <div class="panel glass" style="padding:16px">
+            <h4 style="margin:0 0 8px">اطلاعات خریدار</h4>
+            <p style="margin:0;color:var(--muted)">تلگرام: ${escapeHtml(order.customerTelegram || "-")}</p>
+            ${order.customerEmail ? `<p style="margin:8px 0 0;color:var(--muted)">ایمیل: ${escapeHtml(order.customerEmail)}</p>` : ""}
+          </div>
+          <div class="panel glass" style="padding:16px">
+            <h4 style="margin:0 0 8px">تحویل / توضیح فروشنده</h4>
+            <p style="margin:0;color:var(--muted)">${escapeHtml(order.deliveryText || "هنوز اطلاعاتی ثبت نشده است. بعد از بررسی، پاسخ فروشنده اینجا نمایش داده می‌شود.")}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openAdminPanel(){
+      document.getElementById("adminPanel").classList.add("show");
+      document.getElementById("siteOverlay").classList.add("show");
+      renderAdmin();
+    }
+
+    function closeAdminPanel(){
+      document.getElementById("adminPanel").classList.remove("show");
+      if(!document.getElementById("cartDrawer").classList.contains("open")){
+        document.getElementById("siteOverlay").classList.remove("show");
+      }
+    }
+
+    function isAdminLoggedIn(){
+      return sessionStorage.getItem("irconnect_admin_logged") === "1";
+    }
+
+    function renderAdmin(){
+      const body = document.getElementById("adminBody");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const savedPass = localStorage.getItem(STORE.pass);
+
+      if(!savedPass){
+        logoutBtn.classList.add("hidden");
+        body.innerHTML = `
+          <div class="login-card glass" style="max-width:620px;margin:auto">
+            <h3 class="card-title">راه‌اندازی اولیه پنل مدیریت</h3>
+            <p class="muted">برای اولین بار یک رمز برای پنل مدیریت بساز. بعد از آن با همین رمز وارد می‌شوی.</p>
+            <div class="field">
+              <label>رمز جدید</label>
+              <input id="adminSetPass" class="input" type="password" placeholder="رمز دلخواه" />
+            </div>
+            <div class="field">
+              <label>تکرار رمز</label>
+              <input id="adminSetPass2" class="input" type="password" placeholder="تکرار رمز" />
+            </div>
+            <button class="btn" onclick="setupAdmin()">ثبت رمز مدیریت</button>
+            <p class="tiny muted" style="margin-top:12px">این نسخه برای راه‌اندازی سریع، اطلاعات را در مرورگر فعلی ذخیره می‌کند.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if(!isAdminLoggedIn()){
+        logoutBtn.classList.add("hidden");
+        body.innerHTML = `
+          <div class="login-card glass" style="max-width:620px;margin:auto">
+            <h3 class="card-title">ورود به پنل مدیریت</h3>
+            <p class="muted">برای مشاهده سفارش‌ها، رسیدهای پرداخت و اطلاعات مشتری وارد شو.</p>
+            <div class="field">
+              <label>رمز مدیریت</label>
+              <input id="adminLoginPass" class="input" type="password" placeholder="رمز مدیریت" />
+            </div>
+            <button class="btn" onclick="loginAdmin()">ورود</button>
+          </div>
+        `;
+        return;
+      }
+
+      logoutBtn.classList.remove("hidden");
+      const pendingCount = orders.filter(o => o.status === "pending").length;
+      const doneCount = orders.filter(o => o.status === "done").length;
+      const totalSales = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+      body.innerHTML = `
+        <div class="admin-grid">
+          <div class="admin-stat glass">
+            <strong>${new Intl.NumberFormat("fa-IR").format(orders.length)}</strong>
+            <span>کل سفارش‌ها</span>
+          </div>
+          <div class="admin-stat glass">
+            <strong>${new Intl.NumberFormat("fa-IR").format(pendingCount)}</strong>
+            <span>در انتظار بررسی</span>
+          </div>
+          <div class="admin-stat glass">
+            <strong>${formatPrice(totalSales)}</strong>
+            <span>مجموع مبلغ سفارش‌ها</span>
+          </div>
+        </div>
+
+        <div class="admin-card glass" style="margin-bottom:18px">
+          <h3 class="card-title">راهنمای استفاده فروشنده</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+            <div class="panel glass" style="padding:16px">
+              <h4>چطور سفارش‌ها را ببینی؟</h4>
+              <p>۱) روی پنل مدیریت بزن.<br>۲) وارد شو.<br>۳) هر سفارش را با کد، نام، آیدی تلگرام، ایمیل و عکس رسید می‌بینی.</p>
+            </div>
+            <div class="panel glass" style="padding:16px">
+              <h4>بعد از واریز مشتری چه کار کنی؟</h4>
+              <p>رسید پرداخت را بررسی کن، وضعیت را روی «تأیید شد» یا «تکمیل شد» بگذار و در کادر «اطلاعات تحویل» سرور VPN یا توضیحات اکانت را وارد کن.</p>
+            </div>
+            <div class="panel glass" style="padding:16px">
+              <h4>چطور برای مشتری بفرستی؟</h4>
+              <p>متن تحویل را داخل هر سفارش ثبت کن. مشتری با کد سفارش در بخش «پیگیری سفارش» همان متن را می‌بیند. برای ارتباط مستقیم هم می‌توانی از تلگرام @irconnectt استفاده کنی.</p>
+            </div>
+            <div class="panel glass" style="padding:16px">
+              <h4>ثبت اطلاعات ChatGPT Plus</h4>
+              <p>در سفارش‌های ChatGPT Plus، ایمیل مشتری هم ثبت می‌شود. پس عکس پرداخت + ایمیل + آیدی تلگرام را یکجا در همین پنل می‌بینی.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <input id="adminSearch" class="input" placeholder="جستجو بر اساس کد، نام، تلگرام یا ایمیل" oninput="renderAdminOrders()" />
+          <select id="adminStatusFilter" class="input" onchange="renderAdminOrders()">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="pending">در انتظار بررسی</option>
+            <option value="approved">تأیید شد</option>
+            <option value="done">تکمیل شد</option>
+            <option value="rejected">رد شد</option>
+          </select>
+          <button class="btn secondary small" onclick="exportOrders()">خروجی JSON</button>
+        </div>
+
+        <div class="admin-orders" id="adminOrders"></div>
+      `;
+      renderAdminOrders();
+    }
+
+    function renderAdminOrders(){
+      const wrap = document.getElementById("adminOrders");
+      if(!wrap) return;
+
+      const search = (document.getElementById("adminSearch")?.value || "").trim().toLowerCase();
+      const filter = document.getElementById("adminStatusFilter")?.value || "all";
+
+      let filtered = [...orders];
+      if(filter !== "all") filtered = filtered.filter(o => o.status === filter);
+      if(search){
+        filtered = filtered.filter(o =>
+          String(o.id).toLowerCase().includes(search) ||
+          String(o.customerName || "").toLowerCase().includes(search) ||
+          String(o.customerTelegram || "").toLowerCase().includes(search) ||
+          String(o.customerEmail || "").toLowerCase().includes(search)
+        );
+      }
+
+      if(!filtered.length){
+        wrap.innerHTML = `<div class="empty">سفارشی برای نمایش وجود ندارد.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(order => {
+        const meta = getStatusMeta(order.status);
+        return `
+          <div class="admin-order glass" data-order="${order.id}">
+            <div class="admin-order-head">
+              <div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                  <strong>${escapeHtml(order.id)}</strong>
+                  <span class="status-badge ${meta.className}">${meta.label}</span>
+                </div>
+                <div class="tiny muted" style="margin-top:8px">${formatDate(order.createdAt)}</div>
+              </div>
+              <div style="text-align:left">
+                <div><strong>${formatPrice(order.total)}</strong></div>
+                <div class="tiny muted">${order.items.length} آیتم</div>
+              </div>
+            </div>
+
+            <div class="admin-order-grid">
+              <div style="display:grid;gap:14px">
+                <div class="panel glass" style="padding:16px">
+                  <h4>اطلاعات مشتری</h4>
+                  <p class="muted" style="margin:0 0 8px">نام: ${escapeHtml(order.customerName || "-")}</p>
+                  <p class="muted" style="margin:0 0 8px">تلگرام: ${escapeHtml(order.customerTelegram || "-")}</p>
+                  ${order.customerEmail ? `<p class="muted" style="margin:0 0 8px">ایمیل: ${escapeHtml(order.customerEmail)}</p>` : ""}
+                  ${order.customerNote ? `<p class="muted" style="margin:0">توضیح: ${escapeHtml(order.customerNote)}</p>` : ""}
+                </div>
+
+                <div class="panel glass" style="padding:16px">
+                  <h4>محصولات سفارش</h4>
+                  ${order.items.map(item => `
+                    <div class="summary-item" style="margin-top:10px">
+                      <div>
+                        <strong>${escapeHtml(item.name)}</strong>
+                        <small>${escapeHtml(item.details || "")} × ${new Intl.NumberFormat("fa-IR").format(item.qty)}</small>
+                      </div>
+                      <strong>${formatPrice(item.price * item.qty)}</strong>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div style="display:grid;gap:14px">
+                <div class="admin-proof">
+                  ${order.receipt ? `<img src="${order.receipt}" alt="رسید پرداخت">` : "رسیدی ثبت نشده"}
+                </div>
+
+                <div class="panel glass" style="padding:16px">
+                  <div class="field">
+                    <label>وضعیت سفارش</label>
+                    <select class="input" id="status_${order.id}">
+                      <option value="pending" ${order.status==="pending" ? "selected" : ""}>در انتظار بررسی</option>
+                      <option value="approved" ${order.status==="approved" ? "selected" : ""}>تأیید شد</option>
+                      <option value="done" ${order.status==="done" ? "selected" : ""}>تکمیل شد</option>
+                      <option value="rejected" ${order.status==="rejected" ? "selected" : ""}>رد شد</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>یادداشت فروشنده</label>
+                    <textarea class="input" id="note_${order.id}" placeholder="یادداشت داخلی برای خودت">${escapeHtml(order.adminNote || "")}</textarea>
+                  </div>
+                  <div class="field">
+                    <label>اطلاعات تحویل برای مشتری</label>
+                    <textarea class="input" id="delivery_${order.id}" placeholder="مثلاً اطلاعات سرور VPN یا توضیحات تحویل اکانت">${escapeHtml(order.deliveryText || "")}</textarea>
+                  </div>
+                  <div class="admin-actions-row">
+                    <button class="btn small" onclick="saveOrderAdmin('${order.id}')">ذخیره تغییرات</button>
+                    <button class="btn secondary small" onclick="copyOrderInfo('${order.id}')">کپی اطلاعات</button>
+                    <button class="btn ghost small" onclick="deleteOrder('${order.id}')">حذف</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setupAdmin(){
+      const p1 = document.getElementById("adminSetPass").value.trim();
+      const p2 = document.getElementById("adminSetPass2").value.trim();
+      if(!p1 || p1.length < 4){
+        toast("رمز حداقل ۴ کاراکتر باشد");
+        return;
+      }
+      if(p1 !== p2){
+        toast("تکرار رمز درست نیست");
+        return;
+      }
+      localStorage.setItem(STORE.pass, p1);
+      sessionStorage.setItem("irconnect_admin_logged", "1");
+      toast("رمز مدیریت ثبت شد");
+      renderAdmin();
+    }
+
+    function loginAdmin(){
+      const pass = document.getElementById("adminLoginPass").value.trim();
+      const savedPass = localStorage.getItem(STORE.pass);
+      if(pass !== savedPass){
+        toast("رمز اشتباه است");
+        return;
+      }
+      sessionStorage.setItem("irconnect_admin_logged", "1");
+      toast("وارد پنل مدیریت شدی");
+      renderAdmin();
+    }
+
+    function logoutAdmin(){
+      sessionStorage.removeItem("irconnect_admin_logged");
+      renderAdmin();
+    }
+
+    function saveOrderAdmin(id){
+      const order = orders.find(o => o.id === id);
+      if(!order) return;
+
+      const status = document.getElementById("status_" + id).value;
+      const note = document.getElementById("note_" + id).value.trim();
+      const delivery = document.getElementById("delivery_" + id).value.trim();
+
+      order.status = status;
+      order.adminNote = note;
+      order.deliveryText = delivery;
+
+      save(STORE.orders, orders);
+      toast("سفارش به‌روزرسانی شد");
+      renderAdmin();
+    }
+
+    function deleteOrder(id){
+      if(!confirm("این سفارش حذف شود؟")) return;
+      orders = orders.filter(o => o.id !== id);
+      save(STORE.orders, orders);
+      toast("سفارش حذف شد");
+      renderAdmin();
+    }
+
+    function copyOrderInfo(id){
+      const order = orders.find(o => o.id === id);
+      if(!order) return;
+      const text = [
+        `کد سفارش: ${order.id}`,
+        `نام: ${order.customerName || "-"}`,
+        `تلگرام: ${order.customerTelegram || "-"}`,
+        `ایمیل: ${order.customerEmail || "-"}`,
+        `مبلغ: ${formatPrice(order.total)}`,
+        `محصولات: ${order.items.map(i => `${i.name} × ${i.qty}`).join(" | ")}`,
+        `توضیح مشتری: ${order.customerNote || "-"}`,
+        `یادداشت فروشنده: ${order.adminNote || "-"}`,
+        `تحویل: ${order.deliveryText || "-"}`
+      ].join("\n");
+      copyText(text, "اطلاعات سفارش کپی شد");
+    }
+
+    function exportOrders(){
+      const blob = new Blob([JSON.stringify(orders, null, 2)], {type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "irconnect-orders.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    window.addEventListener("keydown", function(e){
+      if(e.key === "Escape") closeAllPanels();
+    });
+
+    window.addEventListener("load", function(){
+      renderCart();
+      updateCartCount();
+      renderCheckout();
+
+      if(location.hash === "#vpn") showPage("vpn");
+      else if(location.hash === "#checkout") showPage("checkout");
+      else showPage("home");
+    });
+  </script>
+</body>
+</html>
